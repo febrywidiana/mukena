@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #d6d1b2, #d60992);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .account-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .account-container h2 {
+      margin-bottom: 20px;
+      color: #7b2ff7;
+    }
+
+    .info-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .info-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    .info-group p {
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 6px;
+      color: #333;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .btn-group button {
+      flex: 1;
+      padding: 12px;
+      background: #b436a3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-group button:hover {
+      background: #7b2ff7;
+    }
+
+    @media (max-width: 400px) {
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<a href="admin.html">kembali</a>
+  <div class="account-container">
+    <h2>My Account</h2>
+
+    <div class="info-group">
+      <label>Name</label>
+      <p id="userName">Febry Widiana</p>
+    </div>
+
+    <div class="info-group">
+      <label>Email</label>
+      <p id="userEmail">febry@example.com</p>
+    </div>
+
+    <div class="btn-group">
+      <button onclick="editProfile()">Edit Profile</button>
+      <button onclick="changePassword()">Change Password</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    // Simulasi ambil data dari localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const name = localStorage.getItem("name") || "Febry Widiana";
+      const email = localStorage.getItem("email") || "febry@example.com";
+      document.getElementById("userName").textContent = name;
+      document.getElementById("userEmail").textContent = email;
+    });
+
+    function editProfile() {
+      alert("Redirecting to Edit Profile page...");
+      // window.location.href = "edit-profile.html"; // jika ada halaman edit
+    }
+
+    function changePassword() {
+      alert("Redirecting to Change Password page...");
+      // window.location.href = "change-password.html";
+    }
+
+    function logout() {
+      alert("You have been logged out.");
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopcart - Headphones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center px-6 py-4 shadow-md">
+    <div class="flex items-center space-x-2">
+      <img src="https://img.icons8.com/emoji/48/shopping-cart-emoji.png" alt="logo" class="w-8 h-8" />
+      <h1 class="text-xl font-bold">Shopcart</h1>
+    </div>
+    <nav class="hidden md:flex space-x-6 text-sm font-medium">
+      <a href="#" class="hover:text-green-600">Categories</a>
+      <a href="#" class="hover:text-green-600">Deals</a>
+      <a href="#" class="hover:text-green-600">What's New</a>
+      <a href="#" class="hover:text-green-600">Delivery</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <input type="text" placeholder="Search Product" class="px-3 py-1 border rounded-full text-sm" />
+      <a href="#" class="text-sm">Account</a>
+      <a href="#" class="text-sm">Cart</a>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="bg-orange-100 flex items-center justify-between px-8 py-10">
+    <div>
+      <h2 class="text-3xl font-bold text-green-900 mb-2">Grab Upto 50% Off On Selected Headphone</h2>
+      <button class="bg-green-700 text-white px-5 py-2 rounded-full mt-2 hover:bg-green-800">Buy Now</button>
+    </div>
+    <img src="/10.jpg" alt="Promo" class="w-64 rounded-lg shadow-lg" />
+  </section>
+
+  <!-- Filter Buttons -->
+  <div class="flex flex-wrap gap-2 px-6 mt-6">
+    <button class="px-4 py-1 border rounded-full text-sm">Headphone Type</button>
+    <button class="px-4 py-1 border rounded-full text-sm">Price</button>
+    <button class="px-4 py-1 border rounded-full text-sm">Review</button>
+    <button class="px-4 py-1 border rounded-full text-sm">Color</button>
+    <button class="px-4 py-1 border rounded-full text-sm">Material</button>
+    <button class="px-4 py-1 border rounded-full text-sm">Offer</button>
+    <button class="px-4 py-1 border rounded-full text-sm">All Filters</button>
+    <button class="ml-auto px-4 py-1 border rounded-full text-sm">Sort by</button>
+  </div>
+
+  <!-- Product Section -->
+  <section class="px-6 mt-8">
+    <h3 class="text-xl font-semibold mb-4">Headphones For You!</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Product Card -->
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="/1.jpg" class="w-full h-32 object-contain mb-2" alt="Wireless Earbuds"/>
+        <h4 class="font-medium">Wireless Earbuds, IPX8</h4>
+        <p class="text-sm text-gray-500">Organic Cotton, fairtrade certified</p>
+        <p class="mt-1 font-bold">$89.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+
+      <!-- Repeat with other products -->
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="/2.jpg" class="w-full h-32 object-contain mb-2" alt="AirPods Max"/>
+        <h4 class="font-medium">AirPods Max</h4>
+        <p class="text-sm text-gray-500">A perfect balance of high-fidelity audio</p>
+        <p class="mt-1 font-bold">$559.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-green-700 text-white px-4 py-2 w-full rounded hover:bg-green-800">Add to Cart</button>
+      </div>
+
+      <!-- Bose -->
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="/3.jpg" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="/4.jpg" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="https://img.icons8.com/ios-filled/100/000000/headphones.png" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="https://img.icons8.com/ios-filled/100/000000/headphones.png" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="https://img.icons8.com/ios-filled/100/000000/headphones.png" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="https://img.icons8.com/ios-filled/100/000000/headphones.png" class="w-full h-32 object-contain mb-2" alt="Bose Headphones"/>
+        <h4 class="font-medium">Bose BT Earphones</h4>
+        <p class="text-sm text-gray-500">Tablo with air purifier, stained veneer/black</p>
+        <p class="mt-1 font-bold">$289.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+
+      <!-- VIVEFOX -->
+      <div class="border p-4 rounded-lg shadow-sm hover:shadow-md">
+        <img src="https://img.icons8.com/ios-filled/100/fa314a/headset.png" class="w-full h-32 object-contain mb-2" alt="Vivefox Headphones"/>
+        <h4 class="font-medium">VIVEFOX Headphones</h4>
+        <p class="text-sm text-gray-500">Wired Stereo Headsets With Mic</p>
+        <p class="mt-1 font-bold">$39.00</p>
+        <div class="text-green-600 text-sm mt-1">⭐⭐⭐⭐⭐ (121)</div>
+        <button class="mt-3 bg-gray-800 text-white px-4 py-2 w-full rounded hover:bg-black">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

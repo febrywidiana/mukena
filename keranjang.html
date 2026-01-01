@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keranjang Belanja</title>
+  <link rel="stylesheet" href="style.css"> <!-- Ganti dengan file CSS utama -->
+  <style>
+.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 97%;
+       z-index: 999;
+       top: 0;
+  left: 0;
+  
+    }
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-links a, .nav-right a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.products-row{
+    margin-top: 90px;
+}
+
+    /* .cart-container {
+      max-width: 1200px;
+      margin: 120px auto 50px;
+      padding: 20px;
+      
+    } */
+
+    /* .cart-container h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-align: center;
+          } */
+
+    .cart-item {
+      display: flex;
+      gap: 20px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      background-color: #ffe6cc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      align-items: center;
+      margin-top: 20px;
+    }
+    .cart-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .item-details {
+      flex-grow: 1;
+    }
+
+    .item-details h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .item-details p {
+      font-size: 14px;
+      margin: 2px 0;
+    }
+
+    .item-actions {
+      text-align: right;
+    }
+
+    .item-actions p {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .btn-remove {
+      background-color: crimson;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-remove:hover {
+      background-color: darkred;
+    }
+
+    .cart-summary {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .btn-checkout {
+      background-color: #006400;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .btn-checkout:hover {
+      background-color: #004d00;
+    }
+
+    @media (max-width: 768px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .item-actions {
+        text-align: left;
+        width: 100%;
+      }
+
+      .cart-summary {
+        text-align: left;
+      }
+    }
+
+    .search-container {
+  position: relative;
+  display: inline-block;
+  width: 220px;
+}
+.search-input {
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 50px;
+}
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid maroon;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  z-index: 100;
+}
+
+.search-dropdown p {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.search-dropdown .tag a{
+  background-color: maroon;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 5px 5px 0 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.recent-search, .popular-search, .recent-viewed {
+  margin-bottom: 15px;
+}
+
+.viewed-items {
+  display: flex;
+  gap: 10px;
+}
+
+.view-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+}
+
+.view-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+.view-item .price {
+  font-size: 12px;
+  text-align: center;
+}
+
+.delete-all {
+  color: maroon;
+  font-size: 12px;
+  float: right;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+
+  </style>
+</head>
+<body class="loaded">
+
+  <header class="navbar">
+    <div class="logo">🛍 Shop</div>
+    
+    <nav class="nav-links">
+      <a href="admin.html">Mukena</a>
+      <a href="baju.html">Baju</a>
+      <a href="status.html">custom</a>
+      <a href="#">Delivery</a>
+    </nav>
+    
+    <div class="nav-right">
+      <div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search our products" class="search-input" autocomplete="off" />
+  <div id="searchDropdown" class="search-dropdown hidden">
+    <div class="recent-search">
+      <p>Recent Search</p>
+      <div id="recentKeywords"></div>
+      <span class="delete-all" onclick="clearRecent()">Delete all</span>
+    </div>
+    <div class="popular-search">
+      <p>Popular Search Terms</p>
+      <div class="tags">
+        <span class="tag"><a href="admin.html">mukena</a></span>
+        <span class="tag"><a href="baju.html">baju</a></span>
+        <span class="tag"><a href="kemeja">kemeja</a></span>
+        <span class="tag"><a href="celana">celana</a></span>
+      </div>
+    </div>
+    <div class="recent-viewed">
+      <p>Recent Viewed</p>
+      <div class="viewed-items">
+        <div class="view-item">
+          <img src="/banner.jpg" />
+          <div>
+            <p><a href="q.html">Mukena</a></p>
+            <p class="price">Rp 1,539,000</p>
+          </div>
+        </div>
+        <div class="view-item">
+          <img src="/gambar/12.jpg" />
+          <div>
+            <p>Kemeja</p>
+            <p class="price">Rp 530,000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <a href="account.html">Account</a>
+      <a href="keranjang.html">🛒 Keranjang</a>
+      
+    </div>
+  </header>
+<div class="products-row">
+    <!-- Item 1 -->
+    <div class="cart-item">
+      <img src="gambar/12.jpg" alt="Mukena Katun Jepang">
+      <div class="item-details">
+        <h4>Mukena Katun Jepang</h4>
+        <p>Jumlah: 2</p>
+        <p>Harga Satuan: Rp150.000</p>
+      </div>
+      <div class="item-actions">
+        <p>Total: Rp300.000</p>
+        <button class="btn-remove">Hapus</button>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="cart-item">
+      <img src="gambar/13.jpg" alt="Mukena Bordir Premium">
+      <div class="item-details">
+        <h4>Mukena Bordir Premium</h4>
+        <p>Jumlah: 1</p>
+        <p>Harga Satuan: Rp250.000</p>
+      </div>
+      <div class="item-actions">
+        <p>Total: Rp250.000</p>
+        <button class="btn-remove">Hapus</button>
+      </div>
+    </div>
+    <div class="cart-item">
+      <img src="gambar/13.jpg" alt="Mukena Bordir Premium">
+      <div class="item-details">
+        <h4>Mukena Bordir Premium</h4>
+        <p>Jumlah: 1</p>
+        <p>Harga Satuan: Rp250.000</p>
+      </div>
+      <div class="item-actions">
+        <p>Total: Rp250.000</p>
+        <button class="btn-remove">Hapus</button>
+      </div>
+    </div>
+    <div class="cart-item">
+      <img src="gambar/13.jpg" alt="Mukena Bordir Premium">
+      <div class="item-details">
+        <h4>Mukena Bordir Premium</h4>
+        <p>Jumlah: 1</p>
+        <p>Harga Satuan: Rp250.000</p>
+      </div>
+      <div class="item-actions">
+        <p>Total: Rp250.000</p>
+        <button class="btn-remove">Hapus</button>
+      </div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="cart-summary">
+      Total Keseluruhan: Rp550.000<br>
+      <button class="btn-checkout">Lanjut ke Checkout</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

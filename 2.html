@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Detail</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff;
+      color: #2b2b2b;
+    }
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-links a, .nav-right a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+}
+.search-input {
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 50px;
+}
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .product-image img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .product-info {
+      flex: 1;
+      padding: 20px;
+      min-width: 300px;
+    }
+
+    .badges span {
+      background-color: #800000;
+      color: white;
+      padding: 4px 8px;
+      margin-right: 5px;
+      font-size: 12px;
+      border-radius: 3px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 20px 0 10px;
+    }
+
+    .price-block {
+      margin: 10px 0;
+      font-size: 20px;
+    }
+
+    .price-block .original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 16px;
+    }
+
+    .price-block .discount {
+      color: #b00;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .coupon {
+      background-color: #fdd;
+      border: 1px solid #fbb;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .sizes {
+      margin: 20px 0;
+    }
+
+    .sizes label {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .size-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 8px;
+      border-radius: 5px;
+    }
+
+    .size-option span {
+      font-weight: bold;
+    }
+
+    .size-option button {
+      background-color: white;
+      border: 1px solid #800000;
+      color: #800000;
+      padding: 5px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .size-option button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .add-to-cart {
+      display: block;
+      background-color: #800000;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 5px;
+      margin-top: 30px;
+      text-decoration: none;
+    }
+
+    .wishlist {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 20px;
+      color: #888;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .product-info {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">🛒 Febry lov Maulia</div>
+    <nav class="nav-links">
+      <a href="admin.html">Mukena</a>
+      <a href="baju.html">Baju</a>
+      <a href="status.html">custom</a>
+      
+      <a href="#">Delivery</a>
+    </nav>
+    <div class="nav-right">
+      <input type="text" id="searchInput" placeholder="Search Product" class="search-input" />
+      <a href="#">Account</a>
+      <a href="#">Cart</a>
+    </div>
+  </header>
+  <div class="container">
+    <div class="product-image">
+      <img src="/gambar/12.jpg" alt="Black Longsleeve">
+    </div>
+    <div class="product-info">
+      <div class="badges">
+        <span>In Stock</span>
+        <span>Tops & Shirts</span>
+        <span>FREE Shipping</span>
+      </div>
+
+      <div class="title">
+       Mukena Zahra Travel Set
+      </div>
+
+      <div class="price-block">
+        <span class="original">Rp 189,000</span>
+        <span class="discount">Rp 159,000 <span style="color:#b00; font-size: 14px;">3%</span></span>
+      </div>
+
+      <div class="coupon">
+        🎟️ You have 1 Discount available<br>
+        <small>Use a coupon now for even better deals!</small>
+      </div>
+
+      <div class="sizes">
+        <label>SIZE :</label>
+        <div class="size-option">
+          <span>M</span>
+          <small>Rp 149,000 (Low Stock)</small>
+          <button>Buy</button>
+        </div>
+        <div class="size-option">
+          <span>L</span>
+          <small>Rp 155,000</small>
+          <button>Buy</button>
+        </div>
+        <div class="size-option">
+          <span>XL</span>
+          <small>Rp 159,000 (Sold Out)</small>
+          <button disabled>Buy</button>
+        </div>
+        <a href="#" style="font-size: 14px; color: #2b2b2b; text-decoration: underline;">Size Guide</a>
+      </div>
+
+      <a href="#" class="add-to-cart">Add to Cart</a>
+      <div class="wishlist">♡</div>
+
+      <h3>Mukena ukuran travel, ringan dan praktis dibawa ke mana-mana. Dilengkapi tas serbaguna yang matching dan bahan anti kusut.</h3>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Detail</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff;
+      color: #2b2b2b;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 97%;
+       z-index: 999;
+       top: 0;
+  left: 0;
+  
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .nav-links a,
+    .nav-right a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .search-input {
+      padding: 5px 10px;
+      margin-right: 10px;
+      border-radius: 50px;
+    }
+
+    .products-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    margin-top: 60px;
+    }
+
+    .product-card {
+      flex: 0 0 280px;
+      background-color: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 280px;
+      border-radius: 8px;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .badges span {
+      background-color: #800000;
+      color: white;
+      padding: 4px 8px;
+      margin-right: 5px;
+      font-size: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 15px 0 10px;
+    }
+
+    .price-block {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .price-block .original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .price-block .discount {
+      color: #b00;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .coupon {
+      background-color: #fdd;
+      border: 1px solid #fbb;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .sizes {
+      margin: 15px 0;
+    }
+
+    .size-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ddd;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .size-option button {
+      background-color: white;
+      border: 1px solid #800000;
+      color: #800000;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .size-option button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .add-to-cart {
+      display: block;
+      background-color: #800000;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 5px;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+
+    .wishlist {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 20px;
+      color: #888;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .products-row {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🛍 Reka Cipta</div>
+    <nav class="nav-links">
+      <a href="admin.html">Mukena</a>
+      <a href="baju.html">Baju</a>
+      <a href="status.html">Custom</a>
+      <a href="#">Delivery</a>
+    </nav>
+    <div class="nav-right">
+      <input type="text" id="searchInput" placeholder="Search Product" class="search-input" />
+      <a href="account.html">Account</a>
+      <a href="keranjang.html">🛒 Keranjang</a>
+    </div>
+  </header>
+
+  <div class="products-row">
+    <!-- Produk 1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/gambar/12.jpg" alt="Mukena Aluna">
+      </div>
+      <div class="product-info">
+        <div class="badges">
+          <span>Flash Sale!</span>
+         <span>  <div class="clock">00:00:00</div> </span>
+        </div>
+        <div class="title">Mukena Aluna Premium</div>
+        <div class="price-block">
+          <span class="original">Rp 150,000</span>
+          <span class="discount">Rp 75,000 <span style="font-size: 12px;">50%</span></span>
+        </div>
+        <div class="coupon">🎟️ You have 1 Discount available<br><small>Use a coupon now for better deals!</small></div>
+        <a href="#" class="add-to-cart">Add to Cart</a>
+        <div class="wishlist">♡</div>
+        <h3>Mukena berbahan rayon premium dengan motif bunga elegan. Lembut, adem, dan nyaman digunakan saat sholat.</h3>
+      </div>
+    </div>
+
+    <!-- Produk 2 (copy produk 1 untuk contoh) -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/banner.jpg" alt="Mukena Aluna">
+      </div>
+      <div class="product-info">
+        <div class="badges">
+          <span>Flash Sale!</span>
+          <span> <div class="clock">00:00:00</div> </span>
+        </div>
+        <div class="title">Mukena Aluna Premium</div>
+        <div class="price-block">
+          <span class="original">Rp 250,000</span>
+          <span class="discount">Rp 189,000 <span style="font-size: 12px;">27%</span></span>
+        </div>
+        <div class="coupon">🎟️ You have 1 Discount available<br><small>Use a coupon now for better deals!</small></div>
+        <a href="#" class="add-to-cart">Add to Cart</a>
+        <div class="wishlist">♡</div>
+        <h3>Mukena berbahan rayon premium dengan motif bunga elegan. Lembut, adem, dan nyaman digunakan saat sholat.</h3>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/gambar/13.jpg" alt="Mukena Aluna">
+      </div>
+      <div class="product-info">
+        <div class="badges">
+          <span>Flash Sale!</span>
+          <span> <div class="clock">00:00:00</div> </span>
+        </div>
+        <div class="title">Mukena Aluna Premium</div>
+        <div class="price-block">
+          <span class="original">Rp 110,000</span>
+          <span class="discount">Rp 89,000 <span style="font-size: 12px;">17%</span></span>
+        </div>
+        <div class="coupon">🎟️ You have 1 Discount available<br><small>Use a coupon now for better deals!</small></div>
+        <a href="#" class="add-to-cart">Add to Cart</a>
+        <div class="wishlist">♡</div>
+        <h3>Mukena berbahan rayon premium dengan motif bunga elegan. Lembut, adem, dan nyaman digunakan saat sholat.</h3>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/gambar/14.jpg" alt="Mukena Aluna">
+      </div>
+      <div class="product-info">
+        <div class="badges">
+          <span>Flash Sale!</span>
+         <span> <div class="clock">00:00:00</div> </span>
+
+        </div>
+        <div class="title">Mukena Aluna Premium</div>
+        <div class="price-block">
+          <span class="original">Rp 210,000</span>
+          <span class="discount">Rp 169,000 <span style="font-size: 12px;">37%</span></span>
+        </div>
+        <div class="coupon">🎟️ You have 1 Discount available<br><small>Use a coupon now for better deals!</small></div>
+        <a href="#" class="add-to-cart">Add to Cart</a>
+        <div class="wishlist">♡</div>
+        <h3>Mukena berbahan rayon premium dengan motif bunga elegan. Lembut, adem, dan nyaman digunakan saat sholat.</h3>
+      </div>
+    </div>
+
+    <!-- Tambahkan produk lainnya di sini -->
+  </div>
+<script>
+  function updateClocks() {
+    const now = new Date();
+    const time = now.toLocaleTimeString('id-ID', { hour12: false });
+
+    // Ambil semua elemen dengan class "clock"
+    const clocks = document.querySelectorAll('.clock');
+    
+    // Update semua elemen jam
+    clocks.forEach(clock => {
+      clock.textContent = time;
+    });
+  }
+
+  // Update setiap 1 detik
+  setInterval(updateClocks, 1000);
+
+  // Panggil sekali saat pertama dimuat
+  updateClocks();
+</script>
+
+
+</body>
+</html>

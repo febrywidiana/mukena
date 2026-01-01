@@ -1,0 +1,158 @@
+<!-- signup.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signup Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Gunakan style yang sama */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      display: flex;
+      height: 100vh;
+      background: linear-gradient(135deg, #d6d1b2, #d60992);
+    }
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+    .left {
+      flex: 1;
+      background-image: url(/gambar/12.jpg);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      padding: 20px;
+    }
+    .left h1 {
+      font-size: 36px;
+      font-weight: 600;
+      color: palevioletred;
+    }
+    .right {
+      flex: 1;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .right h2 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .right p {
+      margin-bottom: 20px;
+      color: #777;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+    .input-group label {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      background: white;
+      padding: 0 5px;
+      color: #aaa;
+      font-size: 14px;
+      pointer-events: none;
+      transition: 0.2s ease all;
+    }
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      font-size: 12px;
+      color: #7b2ff7;
+    }
+    .signup-btn {
+      padding: 12px;
+      background: #b436a3;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+    }
+    .signup-btn:hover {
+      background: #7b2ff7;
+    }
+    .login-link {
+      margin-top: 20px;
+      font-size: 13px;
+    }
+    .login-link a {
+      color: #7b2ff7;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <h1>Mukena</h1>
+    </div>
+    <div class="right">
+      <h2>Signup</h2>
+      <p>Create your new account</p>
+
+      <form id="signupForm">
+        <div class="input-group">
+          <input type="text" id="name" placeholder=" " required />
+          <label for="name">Full Name</label>
+        </div>
+        <div class="input-group">
+          <input type="email" id="email" placeholder=" " required />
+          <label for="email">Email</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" placeholder=" " required />
+          <label for="password">Password</label>
+        </div>
+
+        <button class="signup-btn" type="submit">Create Account</button>
+
+        <div class="login-link">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      alert(`Account created for ${name}!`);
+      window.location.href = "login.html"; // Redirect kembali ke login
+    });
+  </script>
+</body>
+</html>

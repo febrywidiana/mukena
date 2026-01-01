@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pemesanan Mukena Custom</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+     background-color: #a05a80;
+      animation: fadeInBody 1s ease-in;
+    }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-links a, .nav-right a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+}
+.search-input {
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 50px;
+}
+
+
+    .order-section {
+      padding: 2em;
+       background-color: #f8cd9f;
+    }
+
+    .order-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      max-width: 1100px;
+      margin: auto;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .form-wrapper {
+      flex: 1 1 400px;
+      background-color: #ffe6cc;
+      padding: 2em;
+      border-radius: 12px;
+      box-shadow: 10px 10px 10px gray;
+      transition: transform 0.3s;
+    }
+
+    .form-wrapper:hover {
+      transform: translateY(-5px);
+    }
+
+    form label {
+      display: block;
+      margin-top: 1em;
+      margin-bottom: 0.3em;
+      font-weight: 500;
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 0.6em;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+      border-color: #7b4fff;
+      box-shadow: 0 0 5px rgba(123, 79, 255, 0.3);
+      outline: none;
+    }
+
+    form textarea {
+      height: 100px;
+    }
+
+    form input[type="color"] {
+      height: 40px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      margin-top: 1.5em;
+      padding: 0.8em;
+      width: 100%;
+      background-color: #7b4fff;
+      color: white;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #5a3acc;
+      transform: scale(1.02);
+    }
+
+    button.loading {
+      background-color: #aaa;
+      cursor: wait;
+    }
+   
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🛒 Shop</div>
+    <nav class="nav-links">
+      <a href="admin.html">Mukena</a>
+      <a href="baju.html">Baju</a>
+      <a href="status.html">custom</a>
+      
+      <a href="#">Delivery</a>
+    </nav>
+    <div class="nav-right">
+      <input type="text" id="searchInput" placeholder="Search Product" class="search-input" />
+      <a href="#">Account</a>
+      <a href="#">Cart</a>
+    </div>
+  </header>
+
+  <section class="order-section">
+    <div class="order-container">
+      <div class="form-wrapper">
+        <h2>Form Pemesanan Mukena Custom</h2>
+        <form id="orderForm">
+          <label>Nama Lengkap:</label>
+          <input type="text" placeholder="Nama Anda" required />
+
+          <label>No WhatsApp:</label>
+          <input type="tel" placeholder="08xxxxxxxxxx" required />
+
+          <label>Pilih Model Mukena:</label>
+          <select required>
+            <option value="">-- Pilih Model --</option>
+            <option value="jumbo">Mukena Jumbo</option>
+            <option value="travel">Mukena Travel</option>
+            <option value="bordir">Mukena Bordir</option>
+          </select>
+
+         <label>Warna yang Diinginkan:</label>
+        <select required>
+          <option value="">-- Pilih Warna --</option>
+          <option value="putih">Putih</option>
+          <option value="hitam">Hitam</option>
+          <option value="pink">Pink</option>
+          <option value="ungu">Ungu</option>
+          <option value="biru">Biru</option>
+          <option value="abu-abu">Abu-abu</option>
+          <option value="coklat">Coklat</option>
+        </select>
+
+
+          <label>Ukuran:</label>
+          <select required>
+            <option value="">-- Pilih Ukuran --</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+
+          <label>Pilihan Motif (opsional):</label>
+          <input type="text" placeholder="Contoh: bunga, polos, renda" />
+
+          <label>Upload Referensi Gambar:</label>
+          <input type="file" accept="image/*" />
+
+          <label>Catatan Tambahan:</label>
+          <textarea placeholder="Tulis detail tambahan jika ada..."></textarea>
+
+          <button type="submit" id="submitBtn">Pesan Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("orderForm");
+    const btn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      btn.classList.add("loading");
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+
+      setTimeout(() => {
+        alert("✅ Terima kasih! Pesanan Anda telah dikirim.");
+        form.reset();
+        btn.classList.remove("loading");
+        btn.disabled = false;
+        btn.textContent = "Pesan Sekarang";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

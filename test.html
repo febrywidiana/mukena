@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pencarian Produk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #fefefe;
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.search-container input {
+  width: 300px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.search-container button {
+  padding: 10px 15px;
+  font-size: 16px;
+  background-color: orange;
+  border: none;
+  cursor: pointer;
+}
+
+.results-container {
+  text-align: center;
+}
+
+.no-result {
+  padding: 40px;
+  border: 1px solid #ccc;
+  display: inline-block;
+  background: white;
+  border-radius: 8px;
+  max-width: 400px;
+  margin: auto;
+}
+
+.no-result img {
+  width: 60px;
+  margin-bottom: 20px;
+}
+
+.no-result h3 {
+  margin: 0;
+  color: #555;
+}
+
+.no-result p {
+  color: #888;
+  font-size: 14px;
+}
+
+</style>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Cari produk..." oninput="searchProduct()" />
+    <button onclick="searchProduct()">🔍</button>
+  </div>
+
+  <div id="results" class="results-container"></div>
+
+  <script>
+    const produkList = ["mukena", "gamis", "hijab", "sajadah"];
+
+function searchProduct() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const resultsContainer = document.getElementById("results");
+  resultsContainer.innerHTML = "";
+
+  const hasil = produkList.filter(p => p.includes(input));
+
+  if (hasil.length === 0 && input.trim() !== "") {
+    resultsContainer.innerHTML = `
+      <div class="no-result">
+        <img src="https://cdn-icons-png.flaticon.com/512/6134/6134065.png" alt="Not found" />
+        <h3>Hasil tidak ditemukan</h3>
+        <p>Coba kata kunci yang berbeda atau yang lebih umum</p>
+      </div>
+    `;
+  } else if (input.trim() !== "") {
+    hasil.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item;
+      div.style.margin = "10px";
+      resultsContainer.appendChild(div);
+    });
+  }
+}
+
+  </script>
+</body>
+</html>

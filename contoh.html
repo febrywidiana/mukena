@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAdmin()">
+
+  <nav class="navbar">
+    <div class="logo">AdminPanel</div>
+    <ul class="nav-links">
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Produk</a></li>
+      <button onclick="logout()">Logout</button>
+
+    </ul>
+  </nav>
+
+  <section class="form-section">
+    <h2>Tambah Produk Baru</h2>
+    <input type="text" id="namaProduk" placeholder="Nama Produk">
+    <input type="number" id="stokProduk" placeholder="Stok">
+    <input type="number" id="hargaProduk" placeholder="Harga">
+    <button onclick="tambahProduk()">Tambah Produk</button>
+  </section>
+
+  <section class="tabel-section">
+    <h2>Daftar Produk</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Stok</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody id="tabelProduk">
+        <!-- Produk akan ditambahkan di sini -->
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chart-section">
+    <h2>Grafik Penjualan</h2>
+    <canvas id="salesChart" width="400" height="200"></canvas>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 E-Commerce Admin</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard E-Commerce</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+  <h1 class="text-2xl font-bold mb-6">Dashboard E-Commerce</h1>
+
+  <!-- Card Statistik -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white p-4 rounded-2xl shadow">
+      <p class="text-sm text-gray-500">Penjualan Hari Ini</p>
+      <h2 class="text-xl font-semibold">Rp 2.300.000</h2>
+    </div>
+    <div class="bg-white p-4 rounded-2xl shadow">
+      <p class="text-sm text-gray-500">Jumlah Pesanan</p>
+      <h2 class="text-xl font-semibold">56</h2>
+    </div>
+    <div class="bg-white p-4 rounded-2xl shadow">
+      <p class="text-sm text-gray-500">Pelanggan Baru</p>
+      <h2 class="text-xl font-semibold">18</h2>
+    </div>
+    <div class="bg-white p-4 rounded-2xl shadow">
+      <p class="text-sm text-gray-500">Stok Hampir Habis</p>
+      <h2 class="text-xl font-semibold">4 Produk</h2>
+    </div>
+  </div>
+
+  <!-- Chart Placeholder -->
+  <div class="bg-white rounded-2xl shadow p-4 mb-8">
+    <h2 class="text-lg font-semibold mb-2">Grafik Penjualan Mingguan</h2>
+    <div class="h-48 bg-gray-200 rounded flex items-center justify-center">
+      <span class="text-gray-500">[Chart Placeholder]</span>
+    </div>
+  </div>
+
+  <!-- Produk Terlaris dan Pesanan Terbaru -->
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="bg-white rounded-2xl shadow p-4">
+      <h2 class="text-lg font-semibold mb-2">Produk Terlaris</h2>
+      <ul class="space-y-2">
+        <li class="flex justify-between">
+          <span>Kaos Polos</span>
+          <span>220 terjual</span>
+        </li>
+        <li class="flex justify-between">
+          <span>Sepatu Sneakers</span>
+          <span>143 terjual</span>
+        </li>
+        <li class="flex justify-between">
+          <span>Tas Selempang</span>
+          <span>85 terjual</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-4">
+      <h2 class="text-lg font-semibold mb-2">Pesanan Terbaru</h2>
+      <ul class="space-y-2">
+        <li class="flex justify-between">
+          <span>#ORD00123</span>
+          <span class="text-green-600">Selesai</span>
+        </li>
+        <li class="flex justify-between">
+          <span>#ORD00124</span>
+          <span class="text-yellow-500">Diproses</span>
+        </li>
+        <li class="flex justify-between">
+          <span>#ORD00125</span>
+          <span class="text-red-500">Pending</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

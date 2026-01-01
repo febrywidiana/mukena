@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopcart - Headphones</title>
+  
+</head>
+<body>
+
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  color: #333;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+ 
+}
+body.loaded {
+  opacity: 1;
+}
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: fixed;
+  background-color: #fff;
+  width: 96%;
+  top: 0;
+  left: 0;
+  z-index: 999; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-links a, .nav-right a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+
+/* Banner */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffe6cc;
+  padding-left: 200px;
+  padding-right: 100px;
+}
+.banner-text h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.banner img {
+  width: 400px;
+  border-radius: 10px;
+  height: 400px;
+  transition: transform 0.1s ease-in-out;
+}
+.btn {
+  background-color: #e78cd0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: #004d00;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 30px;
+}
+.filters button {
+  padding: 5px 15px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+}
+.sort-button {
+  margin-left: auto;
+}
+
+/* Products */
+.products {
+  padding: 20px 30px;
+}
+.products h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  background: #ffe6cc;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.product-card img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.product-card h4 {
+  margin: 10px 0 5px;
+}
+.product-card .price {
+  font-weight: bold;
+  margin-top: 5px;
+}
+.rating {
+  color: green;
+  font-size: 14px;
+}
+.btn-cart {
+  margin-top: 10px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.btn-cart:hover {
+  background-color: #111;
+}
+
+/* Tambahkan ini ke bagian .product-card jika belum ada transition */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Animasi ketika hover */
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 20px 20px 20px rgb(102, 96, 96);
+  z-index: 1;
+}
+
+.search-container {
+  position: relative;
+  display: inline-block;
+  width: 220px;
+}
+.search-input {
+  padding: 5px 10px;
+  margin-right: 10px;
+  border-radius: 50px;
+}
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid maroon;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  z-index: 100;
+}
+
+.search-dropdown p {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.search-dropdown .tag a{
+  background-color: maroon;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 5px 5px 0 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.recent-search, .popular-search, .recent-viewed {
+  margin-bottom: 15px;
+}
+
+.viewed-items {
+  display: flex;
+  gap: 10px;
+}
+
+.view-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+}
+
+.view-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+.view-item .price {
+  font-size: 12px;
+  text-align: center;
+}
+
+.delete-all {
+  color: maroon;
+  font-size: 12px;
+  float: right;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+
+.footer {
+  background-color: #222;
+  color: #f1f1f1;
+  padding: 40px 20px 20px;
+  font-family: sans-serif;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+}
+
+.footer-section h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #fff;
+  border-bottom: 2px solid #f1f1f1;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #ccc;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 10px;
+  border-top: 1px solid #444;
+  font-size: 13px;
+  color: #999;
+}
+
+</style>
+
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Febry Lov Maulia - Toko Mukena</title>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo"> Reka Cipta</div>
+    <nav class="nav-links">
+      <a href="admin.html">Mukena</a>
+      <a href="status.html">Baju</a>
+      <a href="#">Celana</a>
+      <a href="#">Custom</a>
+    </nav>
+    <div class="nav-right">
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search our products" class="search-input" autocomplete="off" />
+        <div id="searchDropdown" class="search-dropdown hidden">
+          <div class="recent-search">
+            <p>Recent Search</p>
+            <div id="recentKeywords"></div>
+            <span class="delete-all" onclick="clearRecent()">Delete all</span>
+          </div>
+          <div class="popular-search">
+            <p>Popular Search Terms</p>
+            <div class="tags">
+              <span class="tag"><a href="admin.html">mukena</a></span>
+              <span class="tag"><a href="baju.html">baju</a></span>
+              <span class="tag"><a href="kemeja">kemeja</a></span>
+              <span class="tag"><a href="celana">celana</a></span>
+            </div>
+          </div>
+          <div class="recent-viewed">
+            <p>Recent Viewed</p>
+            <div class="viewed-items">
+              <div class="view-item">
+                <img src="/banner.jpg" />
+                <div>
+                  <p><a href="q.html">Mukena</a></p>
+                  <p class="price">Rp 1,539,000</p>
+                </div>
+              </div>
+              <div class="view-item">
+                <img src="/12.jpg" />
+                <div>
+                  <p>Kemeja</p>
+                  <p class="price">Rp 530,000</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="login.html">Account</a>
+      <a href="#">🛒 Keranjang</a>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="banner-text">
+      <h1>Dapatkan Diskon Hingga 50% Untuk Mukena Pilihan</h1>
+      <button class="btn">Pesan Sekarang</button>
+    </div>
+    <img src="/banner2.jpg" alt="Promo">
+  </section>
+
+  <div class="filters">
+    <button>Mukena Type</button>
+    <button>Price</button>
+    <button>Review</button>
+    <button>Color</button>
+    <button>Material</button>
+    <button>Offer</button>
+    <button>All Filters</button>
+    <div class="sort-button"><button>Sort by</button></div>
+  </div>
+
+  <section class="products">
+    <h3>Mukena Untuk Kamu!</h3>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="/banner2.jpg" />
+        <h4 class="product-title">Mukena nya boss</h4>
+        <p>bagus dan nyaman dipakai</p>
+        <p class="price">$89.00</p>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="/11.jpg" />
+        <h4 class="product-title">Mukena na atuh</h4>
+        <p>pakai mukena ini bisa menambah pahala!!</p>
+        <p class="price">$559.00</p>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="/12.jpg" />
+        <h4 class="product-title">Bade mukena?</h4>
+        <p>Bagus dan tahan air</p>
+        <p class="price">$289.00</p>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="/13.jpg" />
+        <h4 class="product-title">Mukena apa tuh?</h4>
+        <p>mukena sholat lah!!</p>
+        <p class="price">$39.00</p>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Tentang Kami</h4>
+        <p>Febry lov Maulia adalah toko mukena terpercaya yang menghadirkan kualitas dan kenyamanan terbaik untuk ibadah Anda.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Kategori</a></li>
+          <li><a href="#">Custom</a></li>
+          <li><a href="#">Promo</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Ikuti Kami</h4>
+        <div class="social-icons">
+          <a href="#">🌐 Website</a><br />
+          <a href="#">📘 Facebook</a><br />
+          <a href="#">📷 Instagram</a><br />
+          <a href="#">🎥 TikTok</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Kontak</h4>
+        <p>📍 Bandung, Indonesia</p>
+        <p>📞 0812-3456-7890</p>
+        <p>✉️ support@mukena-shop.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Febry lov Maulia. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <script>
+   // Animasi floating banner
+const bannerImg = document.querySelector('.banner img');
+if (bannerImg) {
+  let position = 0;
+  let direction = 1;
+
+  function animateBanner() {
+    position += direction * 0.3;
+    if (position > 10 || position < -10) direction *= -1;
+    bannerImg.style.transform = `translateX(${position}px)`;
+    requestAnimationFrame(animateBanner);
+  }
+
+  animateBanner();
+}
+
+// Animasi fade-in saat load
+window.addEventListener('load', () => {
+  document.body.classList.add('loaded');
+});
+
+// Fitur pencarian produk + dropdown recent search
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('searchDropdown');
+const recentKeywords = document.getElementById('recentKeywords');
+const productCards = document.querySelectorAll('.product-card');
+
+let recentSearches = [];
+
+function renderRecent() {
+  if (!recentKeywords) return;
+  recentKeywords.innerHTML = recentSearches.map(term =>
+    `<span class="tag">${term} <span onclick="removeRecent('${term}')">x</span></span>`
+  ).join('');
+}
+
+function clearRecent() {
+  recentSearches = [];
+  renderRecent();
+}
+
+function removeRecent(term) {
+  recentSearches = recentSearches.filter(t => t !== term);
+  renderRecent();
+}
+
+function filterProducts(keyword) {
+  productCards.forEach(card => {
+    const title = card.querySelector('.product-title').textContent.toLowerCase();
+    card.style.display = title.includes(keyword) ? 'block' : 'none';
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener('focus', () => {
+    if (searchDropdown) searchDropdown.classList.remove('hidden');
+    renderRecent();
+  });
+
+  searchInput.addEventListener('input', () => {
+    const keyword = searchInput.value.toLowerCase();
+    
+    // Tambahkan ke recent search jika unik
+    if (keyword && !recentSearches.includes(keyword)) {
+      recentSearches.unshift(keyword);
+      if (recentSearches.length > 5) recentSearches.pop();
+    }
+
+    renderRecent();
+    filterProducts(keyword);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!document.querySelector('.search-container')?.contains(e.target)) {
+      searchDropdown?.classList.add('hidden');
+    }
+  });
+}
+
+  </script>
+</body>
+</html>
